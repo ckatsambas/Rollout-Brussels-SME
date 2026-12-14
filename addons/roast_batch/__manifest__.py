@@ -2,7 +2,7 @@
     "name": "Roast Batch Traceability",
     "summary": "Roasting yield, loss and cost impact per roast, linked to the green coffee lot and supplier",
     "description": """
-Roast Batch Traceability (Go-Live Brussels, P-06)
+Roast Batch Traceability (Rollout-Brussels-SME, P-06)
 =================================================
 Built only for the gap left by standard Odoo (see docs/D2_fit_gap.md):
 

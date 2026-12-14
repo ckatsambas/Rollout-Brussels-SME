@@ -42,7 +42,7 @@ with sync_playwright() as p:
         pg.pdf(path=str(out / f"{d}.pdf"), format="A4", margin={"top": "16mm", "bottom": "16mm", "left": "14mm", "right": "14mm"},
                landscape=d.startswith(("D3", "D4")), print_background=True,
                display_header_footer=True, header_template="<span></span>",
-               footer_template="<div style='font-size:7pt;width:100%;text-align:center;color:#888'>Go-Live Brussels · <span class='pageNumber'></span>/<span class='totalPages'></span></div>")
+               footer_template="<div style='font-size:7pt;width:100%;text-align:center;color:#888'>Rollout-Brussels-SME · <span class='pageNumber'></span>/<span class='totalPages'></span></div>")
         tmp.unlink()
         shutil.copy(out / f"{d}.pdf", site / f"{d}.pdf")
         shutil.copy(src, site / f"{d}.md")

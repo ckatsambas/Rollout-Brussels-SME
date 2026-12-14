@@ -2,7 +2,7 @@
 window.GL = {
  "project": {
   "code": "P-06",
-  "title": "Go-Live Brussels",
+  "title": "Rollout-Brussels-SME",
   "client": "Torréfaction Bruxelloise SRL",
   "odoo": "Odoo 19.0 Community",
   "date": "December 2026",

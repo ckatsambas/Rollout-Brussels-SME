@@ -31,11 +31,12 @@ Legend: **Fit** = standard, works as is · **Config** = standard after configura
 
 ## Summary
 
-| Classification | Count |
+| Classification | Requirements |
 |---|---:|
-| Fit (standard as is) | 2 |
-| Config (standard + configuration) | 9 |
-| Gap built (customisation) | 2 (`roast_batch` for R-06c + R-07; migration pipeline for R-12) |
+| Fit (standard as is) | 3 (R-02, R-06a, R-08) |
+| Config (standard + configuration) | 7 (R-01, R-03, R-04, R-05, R-06b, R-09, R-13) |
+| Gap built (customisation) | 3 requirements, 2 customisations: `roast_batch` (R-06c, R-07) and the migration pipeline (R-12) |
 | Enterprise-only, validated in Env B | 2 (R-10 CODA, R-11 VAT return) |
+| Deliverable, not a system feature | 1 (R-14 user guide) |
 
 Customisation footprint: one small Community module (≈ 190 lines of Python logic; ≈ 500 lines with views, report and tests) and the migration scripts, which are used once at cut-over and are not part of the running system.

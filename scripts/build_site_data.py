@@ -1,4 +1,4 @@
-"""Write site/js/data.js from the real run outputs (no hand-typed numbers in the portal).
+"""Write site/js/data.js from the real run outputs (no hand-typed numbers on the project site).
 
     python scripts/build_site_data.py
 """
@@ -53,7 +53,7 @@ def run_created(p):
 
 
 data = {
-    "project": {"code": "P-06", "title": "Go-Live Brussels", "client": "Torréfaction Bruxelloise SRL",
+    "project": {"code": "P-06", "title": "Rollout-Brussels-SME", "client": "Torréfaction Bruxelloise SRL",
                 "odoo": f"Odoo {uat['odoo_version']} Community", "date": "December 2026",
                 "links": {"repo": "", "video": "", "portfolio": "https://ckatsambas.github.io/"}},
     "kpis": {
