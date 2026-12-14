@@ -146,3 +146,8 @@ footer.site { padding: 48px var(--pad); display: flex; justify-content: space-be
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .rv { opacity: 1; transform: none; transition: none; } }
 @media (max-height: 640px), (max-width: 900px) { html.snap { scroll-snap-type: none; } }
+
+/* long text: justified (single-line paragraphs are unaffected; the last line stays left) */
+p, .lead, dd, .rows p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+.eyebrow, .big, .t-m, .tag, .strip *, .foot * { text-align: left; hyphens: manual; }
+.on-red .dim, .on-red p { color: var(--bone); }

@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ["D1_BRD_fr", "D2_fit_gap", "D3_FDD_and_config_log", "D4_test_plan_and_UAT_report", "D5_golive_support_plan", "D6_guide_utilisateur_fr", "environments"]
 MERMAID = next((p for p in [ROOT / "node_modules/mermaid/dist/mermaid.min.js", Path("/tmp/mm/node_modules/mermaid/dist/mermaid.min.js")] if p.exists()), None)
-CSS = """body{font:10.5pt/1.5 'Segoe UI',Inter,Arial,sans-serif;color:#1d2027;margin:0}h1{font-size:19pt;color:#252c45;border-bottom:3px solid #e0955a;padding-bottom:6px}
+CSS = """p,li{text-align:justify;hyphens:auto}td p{text-align:left}body{font:10.5pt/1.5 'Segoe UI',Inter,Arial,sans-serif;color:#1d2027;margin:0}h1{font-size:19pt;color:#252c45;border-bottom:3px solid #e0955a;padding-bottom:6px}
 h2{font-size:13.5pt;color:#3b4a8a;margin-top:18px}h3{font-size:11.5pt}table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:8px 0;page-break-inside:auto}
 th{background:#eef1fb;text-align:left}th,td{border:1px solid #d5d9e2;padding:4px 6px;vertical-align:top}tr{page-break-inside:avoid}code{background:#f1f2f5;padding:0 3px;border-radius:3px;font-size:9pt}
 blockquote{border-left:3px solid #e0955a;margin:8px 0;padding:4px 10px;background:#fbf3ec}pre{background:#f6f7f9;padding:8px;font-size:8.5pt;white-space:pre-wrap}.mermaid{text-align:center;margin:10px 0}"""

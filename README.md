@@ -4,7 +4,7 @@
 
 A fictional client, **Torréfaction Bruxelloise SRL** — a Brussels coffee roaster and B2B wholesaler of about 25 people — moves from Excel, PDF invoices and an old accounting package to **Odoo 19.0 Community**. This repository holds the whole rollout: requirements, fit-gap, configuration applied as code, the data migration, the one custom module, the tests and the go-live plan. Every result comes from a real run against an Odoo database.
 
-**Project site:** [ckatsambas.github.io/rollout-brussels-sme](https://ckatsambas.github.io/rollout-brussels-sme/) (source in `site/`)  
+**Project site:** [ckatsambas.github.io/Rollout-Brussels-SME](https://ckatsambas.github.io/Rollout-Brussels-SME/) (source in `site/`)  
 **Author:** Christos Katsampas
 
 ## Results
