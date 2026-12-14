@@ -1,38 +1,44 @@
 (function () {
-  const { D, esc, md, reveal, filters } = window.SITE, K = D.kpis;
+  const { D, esc, md, status, animate, filters } = window.SITE, K = D.kpis;
   const kind = r => r.result === 'NOT RUN' ? 'enterprise' : r.id[0] === 'T' ? 'flow' : 'negative';
   document.getElementById('page').innerHTML = `
-  <section class="page-head on-green">
-    <div class="eyebrow"><b>07</b> Testing and go-live</div>
-    <h1 class="t-hero" style="margin-top:40px">${K.tests_pass} passed.<br>${K.tests_fail} failed.</h1>
-    <p class="lead dim" style="margin-top:32px">Every result on this page was written by the test run, not by hand. ${K.tests_notrun} tests need Enterprise and are marked pending. Underneath sit ${esc(K.rule_tests)} unit tests on the migration rules and ${esc(K.module_tests)} module tests.</p>
+  <section class="panel">
+    <div class="eyebrow"><b>06</b> Testing and go-live</div>
+    <div class="fill"><div class="two">
+      <div class="rv"><h1 class="t-hero"><span data-count="${K.tests_pass}">0</span> passed.<br>${K.tests_fail} failed.</h1>
+        <p class="lead" style="margin-top:28px">Every result on this page was written by the test run, not by hand. ${K.tests_notrun} tests need Enterprise and are marked pending.</p></div>
+      <div class="grid2 stagger">${[[K.tests_pass, 'acceptance tests passed', ''], [K.tests_notrun, 'pending Enterprise trial', 'red'], [K.rule_tests.split(' ')[0], 'unit tests on migration rules', ''], [K.module_tests, 'roast_batch module tests', '']].map(c => `<div class="card"><div class="big ${c[2]}">${c[0]}</div><p class="muted" style="margin-top:12px;font-size:14.5px">${c[1]}</p></div>`).join('')}</div>
+    </div></div>
   </section>
 
-  <section class="block on-bone">
+  <section class="panel">
     <div class="eyebrow"><b>■</b> Acceptance tests</div>
-    <div class="filters" id="tf" style="margin-top:40px">${[['all', 'All'], ['flow', 'Business flow'], ['negative', 'Negative'], ['enterprise', 'Enterprise']].map((f, i) => `<button class="${i ? '' : 'on'}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
-    <div class="scroll-x"><table class="tbl"><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Result from the run</th><th></th></tr></thead><tbody>
-      ${D.results.map(r => `<tr data-k="${kind(r)}"><td class="m">${esc(r.id)}</td><td class="k">${esc(r.scenario)}</td><td class="dim">${esc(r.expected)}</td><td>${esc(r.actual)}</td><td><span class="tag ${r.result === 'PASS' ? 'green' : 'solid'}">${r.result === 'PASS' ? 'Pass' : r.result === 'FAIL' ? 'Fail' : 'Pending'}</span></td></tr>`).join('')}
-    </tbody></table></div>
+    <div class="fill" style="justify-content:flex-start;padding-top:24px">
+      <div class="filters" id="tf">${[['all', 'All'], ['flow', 'Business flow'], ['negative', 'Negative'], ['enterprise', 'Enterprise']].map((f, i) => `<button class="${i ? '' : 'on'}" data-f="${f[0]}">${f[1]}</button>`).join('')}</div>
+      <div class="card scroll-x rv"><table class="tbl"><thead><tr><th>ID</th><th>Scenario</th><th>Expected</th><th>Result from the run</th><th></th></tr></thead><tbody>
+        ${D.results.map(r => `<tr data-k="${kind(r)}"><td class="m">${esc(r.id)}</td><td class="k">${esc(r.scenario)}</td><td class="muted">${esc(r.expected)}</td><td>${esc(r.actual)}</td><td>${status(r.result)}</td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
   </section>
 
-  <section class="block on-green">
-    <div class="eyebrow"><b>■</b> Issues found and how they were handled</div>
-    <ol class="rows hair" style="margin-top:40px">${D.issues.map(i => `<li class="hair"><span class="n">${esc(i['#'])}</span><div><h3>${md(i.Issue)}</h3><p class="dim">${md(i.Resolution)}</p><p style="margin-top:10px"><span class="tag ${/Closed/.test(i.Status) ? '' : 'solid'}">${/Closed/.test(i.Status) ? 'Closed' : 'Open'}</span></p></div></li>`).join('')}</ol>
+  <section class="panel">
+    <div class="eyebrow"><b>■</b> Issues</div>
+    <div class="fill"><div class="two top">
+      <div class="rv"><h2 class="t-xl">Found, fixed, re-tested.</h2><p class="lead" style="margin-top:24px">The test run caught a real bug in the migration: re-running it after go-live reset live stock to the opening count. It is fixed, guarded by two flags and checked by T-010.</p></div>
+      <div class="card rv" style="--d:.15s"><ol class="rows">${D.issues.map(i => `<li><span class="num">${esc(i['#'])}</span><div><h3>${md(i.Issue)}</h3><p class="muted">${md(i.Resolution)}</p><p style="margin-top:8px"><span class="tag ${/Closed/.test(i.Status) ? 'ok' : 'hot'}">${/Closed/.test(i.Status) ? 'Closed' : 'Open'}</span></p></div></li>`).join('')}</ol></div>
+    </div></div>
   </section>
 
-  <section class="block on-red">
+  <section class="panel">
     <div class="eyebrow"><b>■</b> Cut-over</div>
-    <h2 class="t-xl" style="margin-top:32px">Live on 4 January.</h2>
-    <ol class="rows hair" style="margin-top:48px">${D.timeline.map(t => `<li class="hair" style="grid-template-columns:200px 1fr"><span class="n" style="opacity:1">${md(t.When)}</span><div><h3>${md(t.Step)}</h3><p style="opacity:.8">${md(t.Owner)} · done when ${md(t['Done when'])}</p></div></li>`).join('')}</ol>
-  </section>
-
-  <section class="block on-bone">
-    <div class="eyebrow"><b>■</b> Go / no-go criteria · decided on 31 December, 18:00</div>
-    <div class="cols c4 hair" style="margin-top:48px">${D.gonogo.map(g => `<div class="hair"><span style="font:500 13px var(--mono);color:var(--red)">${String(g['#']).padStart(2, '0')}</span><p class="t-m" style="margin-top:12px">${md(g.Criterion)}</p><p class="dim" style="margin-top:8px;font-size:15px">${md(g['Go if'])}</p></div>`).join('')}</div>
-    <p class="lead dim" style="margin-top:48px">Hypercare: week 1 on site for the first Peppol invoices and roasts; week 2 tunes reordering rules and the first CODA reconciliation; weeks 3–4 cover the first VAT close and a yield review with the owner.</p>
+    <div class="fill"><div class="two top">
+      <div class="rv"><h2 class="t-xl">Live on<br>4 January.</h2>
+        <ol class="rows" style="margin-top:36px">${D.timeline.map(t => `<li style="grid-template-columns:130px 1fr"><span class="num" style="${/Go-live/.test(t.Step) ? '' : 'color:var(--b60)'}">${md(t.When)}</span><div><h3>${md(t.Step)}</h3><p class="muted">${md(t.Owner)}</p></div></li>`).join('')}</ol></div>
+      <div class="card rv" style="--d:.15s"><span class="label">Go / no-go · 31 December, 18:00</span>
+        <ol class="rows" style="margin-top:16px">${D.gonogo.map(g => `<li><span class="num">${String(g['#']).padStart(2, '0')}</span><div><h3>${md(g.Criterion)}</h3><p class="muted">${md(g['Go if'])}</p></div></li>`).join('')}</ol></div>
+    </div></div>
     <div class="foot"><a class="go" href="documents.html">Next: documents and evidence</a></div>
   </section>`;
   filters(document.getElementById('tf'), 'tr[data-k]', 'k');
-  reveal();
+  animate();
 })();

@@ -1,5 +1,5 @@
 (function () {
-  const { shot, REPO, reveal } = window.SITE;
+  const { shot, REPO, animate } = window.SITE;
   const DOCS = [['D1', 'Business requirements', 'Needs, current pains, as-is and to-be processes, regulatory scope. In French.', 'D1_BRD_fr'],
     ['D2', 'Fit-gap analysis', 'Standard, configuration or code for every requirement, with the edition checked.', 'D2_fit_gap'],
     ['D3', 'Functional design', 'Design per process, the module specification and the full configuration log.', 'D3_FDD_and_config_log'],
@@ -11,19 +11,17 @@
     ['T-005_roast_batch', 'Roast batch'], ['T-005_roast_yield_pivot', 'Roast yield analysis'], ['T-006_customer_invoice', 'Customer invoice'], ['T-011_delivery_lots', 'Delivery with lot'],
     ['CFG_reordering_rules', 'Reordering rules'], ['CFG_customer_peppol', 'Customer with Peppol'], ['MIG_products', 'Migrated products']];
   document.getElementById('page').innerHTML = `
-  <section class="page-head on-green">
-    <div class="eyebrow"><b>08</b> Deliverables</div>
-    <h1 class="t-hero" style="margin-top:40px">Documents<br>and evidence.</h1>
-    <p class="lead dim" style="margin-top:32px">Client documents of two to four pages each, written to be used. The test plan, the design and this site are generated from the run outputs, so they cannot drift from the evidence.</p>
+  <section class="panel">
+    <div class="eyebrow"><b>07</b> Deliverables</div>
+    <div class="fill"><div class="two top">
+      <div class="rv"><h1 class="t-hero">Documents<br>and evidence.</h1><p class="lead" style="margin-top:28px">Client documents of two to four pages each, written to be used. The design, the test report and this site are generated from the run outputs, so they cannot drift from the evidence.</p></div>
+      <div class="card rv" style="--d:.15s"><ol class="rows">${DOCS.map(d => `<li style="grid-template-columns:56px 1fr auto;align-items:center"><span class="num">${d[0]}</span><div><h3>${d[1]}</h3><p class="muted">${d[2]}</p></div><span style="display:flex;gap:8px"><a class="btn" href="docs/${d[3]}.pdf" target="_blank" rel="noopener">PDF</a><a class="btn" href="docs/${d[3]}.md" target="_blank" rel="noopener">MD</a></span></li>`).join('')}
+        <li style="grid-template-columns:56px 1fr auto;align-items:center"><span class="num">CODE</span><div><h3>Source code</h3><p class="muted">Configuration, migration pipeline, roast_batch module and the test runner.</p></div><a class="btn hot" href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a></li></ol></div>
+    </div></div>
   </section>
-  <section class="block on-bone">
-    <ol class="rows hair">${DOCS.map(d => `<li class="hair" style="grid-template-columns:96px 1fr auto;align-items:center"><span class="n" style="color:var(--red);opacity:1">${d[0]}</span><div><h3>${d[1]}</h3><p class="dim">${d[2]}</p></div><span style="display:flex;gap:10px"><a class="btn" href="docs/${d[3]}.pdf" target="_blank" rel="noopener">PDF</a><a class="btn" href="docs/${d[3]}.md" target="_blank" rel="noopener">Markdown</a></span></li>`).join('')}
-      <li class="hair" style="grid-template-columns:96px 1fr auto;align-items:center"><span class="n" style="color:var(--red);opacity:1">CODE</span><div><h3>Source code</h3><p class="dim">Configuration scripts, migration pipeline, roast_batch module and the acceptance-test runner.</p></div><a class="btn fill" href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a></li></ol>
-  </section>
-  <section class="block on-green">
+  <section class="panel">
     <div class="eyebrow"><b>■</b> Screens from the test run · Odoo 19.0 Community</div>
-    <div class="gal" style="margin-top:48px">${SHOTS.map(s => shot(s[0] + '.png', s[1])).join('')}</div>
+    <div class="fill" style="justify-content:flex-start;padding-top:24px"><div class="grid3 stagger">${SHOTS.map(s => shot(s[0] + '.png', s[1])).join('')}</div></div>
   </section>`;
-  document.head.insertAdjacentHTML('beforeend', `<style>.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}@media(max-width:1000px){.gal{grid-template-columns:1fr}}</style>`);
-  reveal();
+  animate();
 })();
