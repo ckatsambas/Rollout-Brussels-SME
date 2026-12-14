@@ -1,0 +1,98 @@
+{
+  "mode": "import",
+  "at": "2026-12-13T18:12:31",
+  "entities": {
+    "customers": {
+      "source": 239,
+      "clean": 228,
+      "rejected": 4,
+      "merged": 7,
+      "flagged": 7
+    },
+    "suppliers": {
+      "source": 12,
+      "clean": 10,
+      "rejected": 1,
+      "merged": 1,
+      "flagged": 0
+    },
+    "products": {
+      "source": 106,
+      "clean": 100,
+      "rejected": 6,
+      "merged": 0,
+      "flagged": 0
+    },
+    "inventory": {
+      "source": 80,
+      "clean": 75,
+      "rejected": 5,
+      "merged": 0,
+      "flagged": 0
+    },
+    "open_invoices": {
+      "source": 53,
+      "clean": 50,
+      "rejected": 3,
+      "merged": 0,
+      "flagged": 0
+    },
+    "opening_balances": {
+      "source": 13,
+      "clean": 13,
+      "rejected": 0,
+      "merged": 0,
+      "flagged": 0
+    }
+  },
+  "payload_counts": {
+    "res.partner/customer": 228,
+    "res.partner/supplier": 10,
+    "product.template": 100,
+    "stock.quant": 75,
+    "account.move/open_item": 50,
+    "account.move/opening": 1
+  },
+  "odoo_stats": {
+    "res.partner": {
+      "created": 0,
+      "updated": 238,
+      "unchanged": 0
+    },
+    "product.template": {
+      "created": 0,
+      "updated": 100,
+      "unchanged": 0
+    },
+    "stock.lot": {
+      "created": 0,
+      "updated": 0,
+      "unchanged": 52
+    },
+    "stock.quant": {
+      "created": 0,
+      "updated": 0,
+      "unchanged": 75
+    },
+    "account.move": {
+      "created": 0,
+      "updated": 0,
+      "unchanged": 51
+    }
+  },
+  "reconciliation": {
+    "ok_counts": true,
+    "stock_value_odoo": 119850.48,
+    "stock_value_legacy": 119850.48,
+    "ar_odoo": 52579.07,
+    "ar_tb": 54654.27,
+    "ap_odoo": 33982.96,
+    "suspense": 2075.2,
+    "rejected_ar": 2075.2,
+    "rejected_stock_value": 4765.09,
+    "tb_stock": 124135.57
+  },
+  "catch_rate": "30/30",
+  "false_positives": 0,
+  "cascades": 2
+}

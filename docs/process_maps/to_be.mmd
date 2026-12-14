@@ -1,0 +1,9 @@
+flowchart LR
+  A[Devis B2B<br/>liste de prix Horeca/Bureaux] --> B[Commande confirmée<br/>stock réservé]
+  B -- manque --> C[Règle de réapprovisionnement<br/>→ ordre de fabrication]
+  C -- café vert manquant --> D[Demande de prix<br/>→ bon de commande]
+  D --> E[Réception<br/>lot de café vert saisi]
+  E --> F[Torréfaction<br/>lot de torréfaction : rendement, perte, coût]
+  F --> G[Livraison<br/>lot imprimé sur le BL]
+  G --> H[Facture TVA 6 %<br/>envoyée via Peppol]
+  H --> I[Relevé CODA importé<br/>paiement lettré]

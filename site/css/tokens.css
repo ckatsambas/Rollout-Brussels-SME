@@ -1,0 +1,28 @@
+/* Go-Live Brussels — case study tokens. One type family, one spacing scale, one surface style. */
+:root {
+  color-scheme: dark;
+  --bg: #181b21;
+  --ink: #f1f3f6;
+  --ink-2: #c3c8d1;
+  --muted: #8e95a3;
+  --line: rgba(255, 255, 255, .10);
+  --line-2: rgba(255, 255, 255, .18);
+  --glass: rgba(30, 34, 42, .52);
+  --glass-2: rgba(38, 43, 53, .62);
+
+  --brand: #8ea4f2;
+  --roast: #e59b62;
+  --ok: #74cf9e;
+  --warn: #e6bd63;
+  --bad: #f08273;
+
+  --font: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  /* spacing scale (8px base) */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+  --r: 12px;
+  --gutter: 32px;
+  --max: 1440px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}

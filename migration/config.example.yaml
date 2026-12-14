@@ -1,0 +1,12 @@
+# Copy to config.yaml (git-ignored) and adjust. The password is NEVER stored here:
+#   export ODOO_PASSWORD=...        (PowerShell: $env:ODOO_PASSWORD = "...")
+environment: A                     # A = Community (Docker), B = Enterprise Online trial
+odoo:
+  url: http://localhost:8069
+  db: golive
+  user: admin
+paths:
+  legacy: data/legacy
+  output: output
+  staging_db: output/staging.sqlite
+cutover_date: 2026-12-31

@@ -1,0 +1,7 @@
+migration/config.yaml
+output/staging.sqlite
+__pycache__/
+*.pyc
+.env
+application/
+node_modules/

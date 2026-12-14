@@ -1,0 +1,9 @@
+﻿entity,duplicate,survivor,method,score,duplicate_name,survivor_name
+customers,C0233,C0026,exact (normalised VAT),100,Brasserie du Parc SRL,Brasserie du Parc
+customers,C0234,C0142,exact (normalised VAT),100,Bureau Molière SRL,Bureau Molière
+customers,C0235,C0208,exact (normalised VAT),100,Bureau Botanique SRL,Bureau Botanique
+customers,C0236,C0014,exact (normalised VAT),100,Restaurant de la Bourse,Restaurant de la Bourse
+customers,C0237,C0084,exact (normalised VAT),100,Coworking Saint-géry,Coworking Saint-Géry
+customers,C0238,C0210,fuzzy (name + postcode),100,Restaurant du Parc.,Restaurant du Parc
+customers,C0239,C0168,fuzzy (name + postcode),100,Brasserie Flagey.,Brasserie Flagey
+suppliers,S011,S001,exact (normalised VAT),100,Green Beans Antwerp N.v.,Green Beans Antwerp NV

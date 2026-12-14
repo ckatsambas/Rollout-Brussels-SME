@@ -1,0 +1,334 @@
+{
+  "env": "A",
+  "odoo_version": "19.0",
+  "db": "golive",
+  "flow": {
+    "customer": "Brasserie Toone",
+    "product": "Espresso Blend 1 kg grains",
+    "start_stock": {
+      "finished": 0.0,
+      "green_kg": 60.0
+    },
+    "so": "S00001",
+    "delivery": "WH/OUT/00001",
+    "mo": "WH/MO/00001",
+    "po": "P00001",
+    "receipt": "WH/IN/00001",
+    "green_lot_received": "GL-27-001-01",
+    "batch": {
+      "id": 1,
+      "name": "RB/2026/0001",
+      "green_lot_id": [
+        53,
+        "GL-27-001-01"
+      ],
+      "supplier_id": [
+        238,
+        "Green Beans Antwerp NV"
+      ],
+      "qty_in_kg": 168.27,
+      "qty_out_kg": 140.0,
+      "yield_pct": 83.2,
+      "loss_pct": 16.8,
+      "expected_yield_pct": 84.0,
+      "batch_cost": 1245.2,
+      "cost_impact": 9.96,
+      "machine_id": [
+        1,
+        "Torréfacteur T1 (25 kg)"
+      ],
+      "finished_lot_id": [
+        54,
+        "RB-27-001"
+      ],
+      "green_cost_per_kg": 7.4
+    },
+    "delivery_wizards": [
+      "confirm.stock.sms"
+    ],
+    "delivery_state": "done",
+    "delivered_lots": [
+      [
+        "RB-27-001",
+        100.0
+      ]
+    ],
+    "invoice": "INV/2026/00041",
+    "peppol": {
+      "state": "done",
+      "uuid": "demo_a05d849e-ec20-4059-943a-ee9a38347c0f",
+      "ubl": true
+    },
+    "trace": [
+      "WH/OUT/00001 lot RB-27-001 (100) -> WH/MO/00001 -> RB/2026/0001 -> green lot GL-27-001-01 -> Green Beans Antwerp NV"
+    ]
+  },
+  "results": [
+    {
+      "id": "T-001",
+      "scenario": "Create B2B sales quotation",
+      "steps": "New quotation for Brasserie Toone (template 'Offre B2B standard'), 100 x Espresso Blend 1 kg grains",
+      "expected": "Customer's pricelist Horeca; unit price = list 26.00 - 8% = 23.92",
+      "actual": "S00001: pricelist 'Horeca (cafés, restaurants) (EUR)', net unit 23.92, untaxed 2392.00, VAT 143.52",
+      "result": "PASS",
+      "evidence": "sale.order S00001",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:10"
+    },
+    {
+      "id": "T-002",
+      "scenario": "Confirm sales order",
+      "steps": "Confirm S00001",
+      "expected": "Delivery created; available finished stock (0) reserved, rest waiting",
+      "actual": "WH/OUT/00001 state 'confirmed', reserved 0 of 100",
+      "result": "PASS",
+      "evidence": "stock.picking WH/OUT/00001",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:11"
+    },
+    {
+      "id": "T-003",
+      "scenario": "Shortage triggers replenishment",
+      "steps": "Run the replenishment scheduler (reordering rules RC-01-1KG min 10/max 40, GC-001 min 300/max 600)",
+      "expected": "MO for the finished blend, then an RFQ for green coffee to the main supplier",
+      "actual": "MO WH/MO/00001 for 140 units (origin OP/00001 - S00001); RFQ P00001 707 kg to Green Beans Antwerp NV at 7.40/kg; forecast green after MO -106.6 kg",
+      "result": "PASS",
+      "evidence": "mrp.production WH/MO/00001; purchase.order P00001",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:12"
+    },
+    {
+      "id": "T-004",
+      "scenario": "Confirm and receive purchase order",
+      "steps": "Confirm P00001 (5545.71 EUR, under the 5,000 approval threshold), receive with lot GL-27-001-01",
+      "expected": "Receipt done; green coffee lot recorded in WH/Stock/Café vert",
+      "actual": "P00001 'purchase'; WH/IN/00001 'done'; lot GL-27-001-01 707.0 kg in WH/Stock/Café vert",
+      "result": "PASS",
+      "evidence": "purchase.order P00001; stock.picking WH/IN/00001; stock.lot GL-27-001-01",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:12"
+    },
+    {
+      "id": "T-005",
+      "scenario": "Complete manufacturing order",
+      "steps": "Open roast batch from WH/MO/00001 (prefilled from consumed moves), mark done",
+      "expected": "Finished lot in stock; roast batch with green lot, supplier, yield, loss and cost",
+      "actual": "MO 'done'; RB/2026/0001: lot GL-27-001-01 from Green Beans Antwerp NV, 168.270 kg in / 140.000 kg out, yield 83.2% (expected 84%), cost 1245.20, impact 9.96 EUR; finished on hand 140",
+      "result": "PASS",
+      "evidence": "roast.batch RB/2026/0001; stock.lot RB-27-001",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:13"
+    },
+    {
+      "id": "T-006",
+      "scenario": "Validate customer invoice",
+      "steps": "Create invoice from S00001 (delivered qty) and post",
+      "expected": "6% Belgian VAT on coffee; fiscal position Domestic; amounts consistent",
+      "actual": "INV/2026/00041 posted: untaxed 2392.00 + VAT 143.52 = 2535.52; taxes ['6%']; fiscal position 'Domestic'",
+      "result": "PASS",
+      "evidence": "account.move INV/2026/00041",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:14"
+    },
+    {
+      "id": "T-007",
+      "scenario": "Send structured invoice via Peppol",
+      "steps": "Send & Print INV/2026/00041 with method(s) ['peppol']",
+      "expected": "Demo mode: exchange completes and is labelled SIMULATED (test mode = real test-network exchange, not available in this workspace)",
+      "actual": "SIMULATED exchange: Peppol state 'done', message demo_a05d849e-ec20-4059-943a-ee9a38347c0f, UBL BIS 3 XML attached: True",
+      "result": "PASS",
+      "evidence": "account.move INV/2026/00041 (Peppol tab)",
+      "issue": "Demo mode only",
+      "resolution": "Repeat in test mode on the Docker install (account_peppol.edi.mode=test before registration)",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:20"
+    },
+    {
+      "id": "T-008",
+      "scenario": "Import CODA file",
+      "steps": "Import a CODA bank statement",
+      "expected": "Bank transactions imported",
+      "actual": "Not run in Environment A: Belgian CODA import (l10n_be_coda) is not in Odoo 19.0 Community (checked in the source tree). Run in Environment B (Enterprise trial) or with the OCA module account_statement_import_coda (branch 19.0 exists).",
+      "result": "NOT RUN",
+      "evidence": "",
+      "issue": "Edition",
+      "resolution": "Week 4: Enterprise trial window",
+      "env": "B",
+      "odoo_version": "–",
+      "run_at": "2026-12-13T18:13:20"
+    },
+    {
+      "id": "T-009",
+      "scenario": "Reconcile payment",
+      "steps": "Register the customer's bank payment against INV/2026/00041",
+      "expected": "Invoice status = paid",
+      "actual": "payment_state 'paid', residual 0.00",
+      "result": "PASS",
+      "evidence": "account.move INV/2026/00041",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:20"
+    },
+    {
+      "id": "T-010",
+      "scenario": "Re-run migration",
+      "steps": "Run migration/pipeline.py again on the same files, AFTER the flow has moved stock",
+      "expected": "No duplicate records created (idempotency) and no live stock overwritten",
+      "actual": "created 0; record counts before = after ({'res.partner': 245, 'product.template': 100, 'stock.lot': 54, 'account.move': 54}); products whose stock changed: 0",
+      "result": "PASS",
+      "evidence": "output/import_summary.md, output/runs/",
+      "issue": "I-01 (first UAT run): re-running reset 4 live quants to the opening count",
+      "resolution": "Opening stock now loaded once; --reload-stock only before go-live; --no-update after go-live",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:49"
+    },
+    {
+      "id": "T-011",
+      "scenario": "Trace a delivered lot back",
+      "steps": "From delivery WH/OUT/00001 follow lot -> MO -> roast batch -> green lot -> supplier",
+      "expected": "Full chain visible",
+      "actual": "Delivery done: WH/OUT/00001 lot RB-27-001 (100) -> WH/MO/00001 -> RB/2026/0001 -> green lot GL-27-001-01 -> Green Beans Antwerp NV",
+      "result": "PASS",
+      "evidence": "roast.batch, stock.lot traceability",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:49"
+    },
+    {
+      "id": "T-012",
+      "scenario": "Produce Belgian VAT return",
+      "steps": "Generate the periodic VAT declaration / Intervat XML",
+      "expected": "Report generated / exported",
+      "actual": "Not run in Environment A: Belgian tax report export is Enterprise (Accounting reports). To run in Environment B.",
+      "result": "NOT RUN",
+      "evidence": "",
+      "issue": "Edition",
+      "resolution": "Week 4: Enterprise trial window",
+      "env": "B",
+      "odoo_version": "–",
+      "run_at": "2026-12-13T18:13:49"
+    },
+    {
+      "id": "N-001",
+      "scenario": "Import customer with invalid VAT number",
+      "steps": "Pipeline on customers_old.xlsx",
+      "expected": "Rejected and listed in rejected.csv",
+      "actual": "3 rejected: C0019 BE1126474863, C0052 BE0895170049, C0127 BE0879437342",
+      "result": "PASS",
+      "evidence": "output/rejected.csv",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:49"
+    },
+    {
+      "id": "N-002",
+      "scenario": "Import invoice for missing customer/supplier",
+      "steps": "Pipeline on open_invoices.xlsx",
+      "expected": "Rejected (referential integrity)",
+      "actual": "1 rejected: F2026-1199 -> C9999 (partner_missing)",
+      "result": "PASS",
+      "evidence": "output/rejected.csv",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:49"
+    },
+    {
+      "id": "N-003",
+      "scenario": "Confirm delivery with insufficient stock",
+      "steps": "Order 330 x Capsules Lungo x10 with 325 on hand; validate delivery",
+      "expected": "Blocked / backorder",
+      "actual": "Validation opened 'stock.backorder.confirmation'; shipped available qty (done); backorder WH/OUT/00003 'confirmed' for the rest",
+      "result": "PASS",
+      "evidence": "stock.picking WH/OUT/00002 / WH/OUT/00003",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:50"
+    },
+    {
+      "id": "N-004",
+      "scenario": "Product with unknown unit of measure",
+      "steps": "Pipeline on products_old.xlsx",
+      "expected": "Rejected",
+      "actual": "1 rejected: ACC-006 'palette?'",
+      "result": "PASS",
+      "evidence": "output/rejected.csv",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:50"
+    },
+    {
+      "id": "N-005",
+      "scenario": "Invoice with invalid tax rate",
+      "steps": "Pipeline on open_invoices.xlsx",
+      "expected": "Rejected",
+      "actual": "1 rejected: F2026-1200 9%",
+      "result": "PASS",
+      "evidence": "output/rejected.csv",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:50"
+    },
+    {
+      "id": "N-006",
+      "scenario": "Duplicate migration record",
+      "steps": "Pipeline on customers/suppliers with duplicate VAT and look-alike names",
+      "expected": "Merged or flagged, not duplicated",
+      "actual": "8 merged (6 exact VAT, 2 fuzzy); T-010 re-run created 0 records",
+      "result": "PASS",
+      "evidence": "output/duplicates.csv",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:50"
+    },
+    {
+      "id": "N-007",
+      "scenario": "Complete roast MO without green coffee lot",
+      "steps": "Mark WH/MO/00001 as done before any roast batch exists",
+      "expected": "Blocked by roast_batch validation",
+      "actual": "Blocked: \"WH/MO/00001 cannot be marked as done: roasted coffee needs a roast batch with its green coffee lot.\"; MO state 'progress'",
+      "result": "PASS",
+      "evidence": "mrp.production WH/MO/00001",
+      "issue": "",
+      "resolution": "",
+      "env": "A",
+      "odoo_version": "19.0",
+      "run_at": "2026-12-13T18:13:13"
+    }
+  ]
+}

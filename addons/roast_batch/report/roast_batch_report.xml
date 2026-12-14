@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_roast_batch" model="ir.actions.report">
+        <field name="name">Roast batch yield report</field>
+        <field name="model">roast.batch</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">roast_batch.report_roast_batch</field>
+        <field name="report_file">roast_batch.report_roast_batch</field>
+        <field name="print_report_name">'Roast yield - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="model_roast_batch"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_roast_batch">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Roast batch yield report</h2>
+                    <table class="table table-sm o_main_table mt-3">
+                        <thead>
+                            <tr>
+                                <th>Batch</th><th>Date</th><th>Product</th><th>Green lot</th><th>Supplier</th><th>Roaster</th>
+                                <th class="text-end">In (kg)</th><th class="text-end">Out (kg)</th>
+                                <th class="text-end">Yield %</th><th class="text-end">Expected %</th>
+                                <th class="text-end">Batch cost</th><th class="text-end">Cost impact</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="docs" t-as="b">
+                                <td t-out="b.name"/>
+                                <td t-out="b.roast_date" t-options="{'widget': 'date'}"/>
+                                <td t-out="b.product_id.display_name"/>
+                                <td t-out="b.green_lot_id.name"/>
+                                <td t-out="b.supplier_id.name"/>
+                                <td t-out="b.machine_id.name"/>
+                                <td class="text-end" t-out="'%.2f' % b.qty_in_kg"/>
+                                <td class="text-end" t-out="'%.2f' % b.qty_out_kg"/>
+                                <td class="text-end" t-out="'%.1f' % b.yield_pct"/>
+                                <td class="text-end" t-out="'%.1f' % b.expected_yield_pct"/>
+                                <td class="text-end" t-out="b.batch_cost" t-options="{'widget': 'monetary', 'display_currency': b.currency_id}"/>
+                                <td class="text-end" t-out="b.cost_impact" t-options="{'widget': 'monetary', 'display_currency': b.currency_id}"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-muted small">Cost impact = (expected yield - actual yield) x green kg in x green cost per kg. Positive = cost of extra roasting loss.</p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

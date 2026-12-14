@@ -1,0 +1,212 @@
+[
+  {
+    "file": "customers_old.xlsx",
+    "row": 234,
+    "field": "N° TVA",
+    "kind": "duplicate_vat",
+    "detail": "C0233 duplicates C0026 (same VAT, different spelling)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 235,
+    "field": "N° TVA",
+    "kind": "duplicate_vat",
+    "detail": "C0234 duplicates C0142 (same VAT, different spelling)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 236,
+    "field": "N° TVA",
+    "kind": "duplicate_vat",
+    "detail": "C0235 duplicates C0208 (same VAT, different spelling)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 237,
+    "field": "N° TVA",
+    "kind": "duplicate_vat",
+    "detail": "C0236 duplicates C0014 (same VAT, different spelling)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 238,
+    "field": "N° TVA",
+    "kind": "duplicate_vat",
+    "detail": "C0237 duplicates C0084 (same VAT, different spelling)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 239,
+    "field": "Nom",
+    "kind": "fuzzy_duplicate",
+    "detail": "C0238 looks like C0210 (no VAT, same name+postcode)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 240,
+    "field": "Nom",
+    "kind": "fuzzy_duplicate",
+    "detail": "C0239 looks like C0168 (no VAT, same name+postcode)"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 20,
+    "field": "N° TVA",
+    "kind": "invalid_vat_checksum",
+    "detail": "C0019: BE1126474863"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 53,
+    "field": "N° TVA",
+    "kind": "invalid_vat_checksum",
+    "detail": "C0052: BE0895170049"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 128,
+    "field": "N° TVA",
+    "kind": "invalid_vat_checksum",
+    "detail": "C0127: BE0879437342"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 32,
+    "field": "N° TVA",
+    "kind": "missing_vat",
+    "detail": "C0031"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 119,
+    "field": "N° TVA",
+    "kind": "missing_vat",
+    "detail": "C0118"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 23,
+    "field": "N° TVA",
+    "kind": "missing_vat",
+    "detail": "C0022"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 127,
+    "field": "N° TVA",
+    "kind": "missing_vat",
+    "detail": "C0126"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 224,
+    "field": "N° TVA",
+    "kind": "missing_vat",
+    "detail": "C0223"
+  },
+  {
+    "file": "customers_old.xlsx",
+    "row": 232,
+    "field": "Nom",
+    "kind": "missing_mandatory",
+    "detail": "C0231"
+  },
+  {
+    "file": "suppliers_old.xlsx",
+    "row": 12,
+    "field": "N° TVA",
+    "kind": "duplicate_vat",
+    "detail": "S011 duplicates S001"
+  },
+  {
+    "file": "suppliers_old.xlsx",
+    "row": 13,
+    "field": "Devise",
+    "kind": "invalid_currency",
+    "detail": "S012: 'KSH?'"
+  },
+  {
+    "file": "products_old.xlsx",
+    "row": 100,
+    "field": "Réf",
+    "kind": "missing_reference",
+    "detail": "Tamper 58 mm"
+  },
+  {
+    "file": "products_old.xlsx",
+    "row": 106,
+    "field": "Réf",
+    "kind": "same_ref_different_name",
+    "detail": "RC-12-1KG appears twice with different names"
+  },
+  {
+    "file": "products_old.xlsx",
+    "row": 46,
+    "field": "TVA",
+    "kind": "invalid_tax_rate",
+    "detail": "RC-09-1KG: 19%"
+  },
+  {
+    "file": "products_old.xlsx",
+    "row": 66,
+    "field": "TVA",
+    "kind": "invalid_tax_rate",
+    "detail": "RC-14-1KG: 7%"
+  },
+  {
+    "file": "products_old.xlsx",
+    "row": 101,
+    "field": "Unité",
+    "kind": "unknown_uom",
+    "detail": "ACC-006: 'palette?'"
+  },
+  {
+    "file": "products_old.xlsx",
+    "row": 73,
+    "field": "Prix vente",
+    "kind": "ambiguous_decimal",
+    "detail": "CAP-01-50: '1,234' (1.234 or 1234?)"
+  },
+  {
+    "file": "inventory_2026.xlsx",
+    "row": 46,
+    "field": "Quantité",
+    "kind": "negative_stock",
+    "detail": "RC-11-1KM: -12"
+  },
+  {
+    "file": "inventory_2026.xlsx",
+    "row": 20,
+    "field": "Lot",
+    "kind": "missing_lot",
+    "detail": "GC-009 is lot-tracked but has no lot"
+  },
+  {
+    "file": "inventory_2026.xlsx",
+    "row": 81,
+    "field": "Réf",
+    "kind": "unknown_product",
+    "detail": "GC-999 not in product master"
+  },
+  {
+    "file": "open_invoices.xlsx",
+    "row": 52,
+    "field": "Code tiers",
+    "kind": "missing_partner",
+    "detail": "F2026-1199 → C9999 does not exist"
+  },
+  {
+    "file": "open_invoices.xlsx",
+    "row": 53,
+    "field": "Taux TVA",
+    "kind": "invalid_tax_rate",
+    "detail": "F2026-1200: 9% does not exist in Belgium"
+  },
+  {
+    "file": "open_invoices.xlsx",
+    "row": 54,
+    "field": "TTC",
+    "kind": "total_mismatch",
+    "detail": "F2026-1201: 420 + 25.20 ≠ 455.20"
+  }
+]

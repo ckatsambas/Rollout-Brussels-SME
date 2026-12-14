@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="roast_batch_view_list" model="ir.ui.view">
+        <field name="name">roast.batch.list</field>
+        <field name="model">roast.batch</field>
+        <field name="arch" type="xml">
+            <list string="Roast batches" decoration-danger="yield_gap_pct &lt; -1" decoration-success="yield_gap_pct &gt;= 0" sample="1">
+                <field name="name"/>
+                <field name="roast_date"/>
+                <field name="production_id"/>
+                <field name="product_id"/>
+                <field name="green_lot_id"/>
+                <field name="supplier_id"/>
+                <field name="machine_id" optional="show"/>
+                <field name="qty_in_kg" sum="Total in"/>
+                <field name="qty_out_kg" sum="Total out"/>
+                <field name="yield_pct" avg="Average"/>
+                <field name="expected_yield_pct" optional="hide"/>
+                <field name="loss_pct" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="batch_cost" sum="Total" widget="monetary"/>
+                <field name="cost_impact" sum="Total" widget="monetary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="roast_batch_view_form" model="ir.ui.view">
+        <field name="name">roast.batch.form</field>
+        <field name="model">roast.batch</field>
+        <field name="arch" type="xml">
+            <form string="Roast batch">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Traceability">
+                            <field name="production_id"/>
+                            <field name="product_id"/>
+                            <field name="finished_lot_id"/>
+                            <field name="green_lot_id" required="1"/>
+                            <field name="green_product_id"/>
+                            <field name="supplier_id"/>
+                        </group>
+                        <group string="Roast">
+                            <field name="roast_date"/>
+                            <field name="machine_id"/>
+                            <field name="qty_in_kg"/>
+                            <field name="qty_out_kg"/>
+                            <field name="expected_yield_pct"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Yield">
+                            <field name="yield_pct"/>
+                            <field name="loss_pct"/>
+                            <field name="yield_gap_pct"/>
+                        </group>
+                        <group string="Cost">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="green_cost_per_kg"/>
+                            <field name="batch_cost"/>
+                            <field name="cost_impact"/>
+                        </group>
+                    </group>
+                    <field name="notes" placeholder="Roast profile, roaster remarks…"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="roast_batch_view_pivot" model="ir.ui.view">
+        <field name="name">roast.batch.pivot</field>
+        <field name="model">roast.batch</field>
+        <field name="arch" type="xml">
+            <pivot string="Roast yield and cost" sample="1">
+                <field name="supplier_id" type="row"/>
+                <field name="machine_id" type="col"/>
+                <field name="qty_in_kg" type="measure"/>
+                <field name="qty_out_kg" type="measure"/>
+                <field name="yield_pct" type="measure"/>
+                <field name="cost_impact" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="roast_batch_view_graph" model="ir.ui.view">
+        <field name="name">roast.batch.graph</field>
+        <field name="model">roast.batch</field>
+        <field name="arch" type="xml">
+            <graph string="Yield by roast date" type="line" sample="1">
+                <field name="roast_date" interval="week"/>
+                <field name="yield_pct" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="roast_batch_view_search" model="ir.ui.view">
+        <field name="name">roast.batch.search</field>
+        <field name="model">roast.batch</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="green_lot_id"/>
+                <field name="finished_lot_id"/>
+                <field name="supplier_id"/>
+                <field name="product_id"/>
+                <filter name="below_expected" string="Below expected yield" domain="[('yield_gap_pct', '&lt;', 0)]"/>
+                <separator/>
+                <filter name="this_month" string="Roasted on" date="roast_date"/>
+                <group>
+                    <filter name="group_supplier" string="Supplier" context="{'group_by': 'supplier_id'}"/>
+                    <filter name="group_machine" string="Roaster" context="{'group_by': 'machine_id'}"/>
+                    <filter name="group_green" string="Green coffee" context="{'group_by': 'green_product_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_roast_batch" model="ir.actions.act_window">
+        <field name="name">Roast batches</field>
+        <field name="res_model">roast.batch</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No roast batch yet</p>
+            <p>Open a roasted-coffee manufacturing order and use the <b>Roast batch</b> button.</p>
+        </field>
+    </record>
+
+    <record id="action_roast_batch_analysis" model="ir.actions.act_window">
+        <field name="name">Roast yield analysis</field>
+        <field name="res_model">roast.batch</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+    </record>
+
+    <menuitem id="menu_roast_batch" name="Roast batches" parent="mrp.menu_mrp_manufacturing" action="action_roast_batch" sequence="30"/>
+    <menuitem id="menu_roast_batch_analysis" name="Roast yield" parent="mrp.menu_mrp_reporting" action="action_roast_batch_analysis" sequence="40"/>
+</odoo>

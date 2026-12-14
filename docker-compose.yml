@@ -1,0 +1,29 @@
+# Environment A: Odoo 19.0 Community + PostgreSQL 16 (local, permanent)
+#   docker compose up -d            -> http://localhost:8069
+#   First build of the database: see README, "Build Environment A".
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-odoo}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+  odoo:
+    image: odoo:19.0
+    depends_on: [db]
+    ports: ["8069:8069"]
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: ${PG_PASSWORD:-odoo}
+    volumes:
+      - odoo-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons          # roast_batch
+    command: ["--", "--db-filter=^golive$$", "--without-demo=True"]
+    restart: unless-stopped
+volumes:
+  pgdata:
+  odoo-data:

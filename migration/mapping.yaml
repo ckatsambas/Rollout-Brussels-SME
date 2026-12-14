@@ -1,0 +1,122 @@
+# Legacy -> Odoo mapping. pipeline.py reads this file; change a mapping here, not in code.
+# External IDs: migration.<prefix>_<legacy key>  (the idempotency key)
+
+customers:
+  source: customers_old.xlsx
+  key: Code client
+  xid_prefix: customer_
+  model: res.partner
+  fields:
+    Nom: name
+    Adresse: street
+    CP: zip
+    Ville: city
+    Pays: country_id          # ISO code -> res.country
+    N° TVA: vat               # normalised BE0123456749
+    Email: email
+    Téléphone: phone
+    Conditions paiement: property_payment_term_id
+    Tarif: property_product_pricelist
+  constants:
+    is_company: true
+    customer_rank: 1
+    lang: fr_BE
+  pricelist:                  # legacy 'Tarif' -> pricelist external ID (created by config/configure.py)
+    cafe: golive.pl_horeca
+    office: golive.pl_office
+
+suppliers:
+  source: suppliers_old.xlsx
+  key: Code fournisseur
+  xid_prefix: supplier_
+  model: res.partner
+  fields:
+    Raison sociale: name
+    Adresse: street
+    CP: zip
+    Ville: city
+    Pays: country_id
+    N° TVA: vat
+    Devise: property_purchase_currency_id
+    Conditions paiement: property_supplier_payment_term_id
+    Délai livraison: comment   # kept as lead_time_days=N; used for vendor prices (config phase 2)
+  constants:
+    is_company: true
+    supplier_rank: 1
+  currencies: [EUR, CHF, USD, GBP]
+
+payment_terms:               # cleaned legacy term -> external ID
+  immediate: account.account_payment_term_immediate
+  "15": account.account_payment_term_15days
+  "21": account.account_payment_term_21days
+  "30": account.account_payment_term_30days
+  "45": account.account_payment_term_45days
+  "60": golive.term_60
+  30_eom: golive.term_30_eom
+
+products:
+  source: products_old.xlsx
+  key: Réf
+  xid_prefix: product_
+  model: product.template
+  fields:
+    Réf: default_code
+    Désignation: name
+    Unité: uom_id
+    Prix vente: list_price
+    Prix achat: standard_price
+    Catégorie: categ_id
+    TVA: taxes_id / supplier_taxes_id
+    Suivi lot: tracking        # O -> lot, N -> none
+  uom:                         # cleaned unit -> external ID
+    kg: uom.product_uom_kgm
+    g: uom.product_uom_gram
+    unit: uom.product_uom_unit
+    box: golive.uom_box
+    bag60: golive.uom_bag60
+  # Odoo 19: Buy and Manufacture are warehouse routes (not selectable per product). The replenishment
+  # route is inferred from the BoM (manufacture) or vendor prices (buy) - verified in the 19.0 source.
+  # 'route' below is documentation of the intended supply route, applied on reordering rules.
+  categories:                  # legacy category -> category, supply route, flags
+    Café vert:      {categ: golive.categ_green,       route: purchase_stock.route_warehouse0_buy,  sale_ok: false, purchase_ok: true}
+    Café torréfié:  {categ: golive.categ_roasted,     route: mrp.route_warehouse0_manufacture,     sale_ok: true,  purchase_ok: false, roast_tracked: true}
+    Capsules:       {categ: golive.categ_capsules,    route: purchase_stock.route_warehouse0_buy,  sale_ok: true,  purchase_ok: true}
+    Emballage:      {categ: golive.categ_packaging,   route: purchase_stock.route_warehouse0_buy,  sale_ok: false, purchase_ok: true}
+    Accessoires:    {categ: golive.categ_accessories, route: purchase_stock.route_warehouse0_buy,  sale_ok: true,  purchase_ok: true}
+  sale_tax:                    # Belgian rate -> l10n_be sales tax (goods)
+    6: "6%"
+    12: "12%"
+    21: "21%"
+    0: "0%"
+  purchase_tax:
+    6: "6% G"
+    12: "12% G"
+    21: "21% G"
+    0: "0% G"
+
+inventory:
+  source: inventory_2026.xlsx
+  xid_prefix: quant_
+  model: stock.quant
+  locations:
+    Café vert: golive.loc_green
+    Emballage: golive.loc_packaging
+    Produits finis: golive.loc_finished
+
+open_invoices:
+  source: open_invoices.xlsx
+  key: N° facture
+  xid_prefix: openitem_
+  model: account.move
+  # Open items are migrated at their incl.-VAT amount against the suspense account 499000, with no tax:
+  # the VAT was already declared in the legacy system. Customer -> out_invoice, supplier -> in_invoice.
+  suspense_account: "499000"
+
+opening_balances:
+  source: opening_balances.xlsx
+  xid: opening_balance_2026
+  journal_code: MISC
+  # Receivables/payables come from the open items, so their opening lines go to 499000 instead
+  redirect_to_suspense: ["400000", "440000"]
+  account_map:                 # legacy code -> Odoo l10n_be code when they differ
+    "233009": "230009"

@@ -1,0 +1,20 @@
+﻿entity,file,row,key,field,value,rule,severity,suggested_fix
+customers,customers_old.xlsx,20,C0019,N° TVA,BE1126474863,vat_checksum,reject,Check digits fail (mod 97): verify the number on the KBO/BCE public search
+customers,customers_old.xlsx,53,C0052,N° TVA,BE0895170049,vat_checksum,reject,Check digits fail (mod 97): verify the number on the KBO/BCE public search
+customers,customers_old.xlsx,128,C0127,N° TVA,BE0879437342,vat_checksum,reject,Check digits fail (mod 97): verify the number on the KBO/BCE public search
+customers,customers_old.xlsx,232,C0231,Nom,,name_missing,reject,Fill in the legal name
+suppliers,suppliers_old.xlsx,13,S012,Devise,KSH?,currency_invalid,reject,"Use an ISO currency code (EUR, CHF, USD…)"
+products,products_old.xlsx,46,RC-09-1KG,TVA,19%,tax_rate_not_be,reject,"19% is not a Belgian VAT rate (0, 6, 12, 21)"
+products,products_old.xlsx,66,RC-14-1KG,TVA,7%,tax_rate_not_be,reject,"7% is not a Belgian VAT rate (0, 6, 12, 21)"
+products,products_old.xlsx,73,CAP-01-50,Prix vente,"1,234",amount_ambiguous,reject,"'1,234' could mean 1.234 or 1234: confirm with the client"
+products,products_old.xlsx,100,,Réf,,ref_missing,reject,Give 'Tamper 58 mm' a reference before import
+products,products_old.xlsx,101,ACC-006,Unité,palette?,uom_unknown,reject,"Map 'palette?' to kg, g, Unité, Boîte or Sac 60 kg"
+products,products_old.xlsx,106,RC-12-1KG,Réf,RC-12-1KG,ref_duplicate,reject,Ref already used by 'Rwanda Lumineux 1 kg grains': rename or delete one
+inventory,inventory_2026.xlsx,20,GC-009/,Lot,,lot_missing,reject,Lot-tracked product: record the lot printed on the bag
+inventory,inventory_2026.xlsx,41,RC-09-1KG/RB-26-833,Réf,RC-09-1KG,product_rejected,reject,Fix the product master first
+inventory,inventory_2026.xlsx,46,RC-11-1KM/RB-26-556,Quantité,-12.0,stock_negative,reject,Recount: opening stock cannot be negative
+inventory,inventory_2026.xlsx,58,CAP-01-50/,Réf,CAP-01-50,product_rejected,reject,Fix the product master first
+inventory,inventory_2026.xlsx,81,GC-999/GL-26-999-01,Réf,GC-999,product_unknown,reject,Create the product or correct the reference
+open_invoices,open_invoices.xlsx,52,F2026-1199,Code tiers,C9999,partner_missing,reject,No such customer/supplier in the legacy master: correct the code
+open_invoices,open_invoices.xlsx,53,F2026-1200,Taux TVA,9%,tax_rate_not_be,reject,"9% is not a Belgian VAT rate (0, 6, 12, 21)"
+open_invoices,open_invoices.xlsx,54,F2026-1201,TTC,455.2,total_mismatch,reject,"HT 420.00 + TVA 25.20 = 445.20, not 455.20"

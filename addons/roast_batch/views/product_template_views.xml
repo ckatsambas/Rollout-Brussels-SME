@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_roast" model="ir.ui.view">
+        <field name="name">product.template.form.roast</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_lots_and_weight']" position="inside">
+                <field name="roast_tracked"/>
+                <field name="roast_expected_yield" invisible="not roast_tracked"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

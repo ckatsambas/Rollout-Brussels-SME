@@ -1,0 +1,12 @@
+flowchart TD
+  SO["Sales order S00001<br/>100 x Espresso Blend 1 kg<br/>pricelist Horeca"] --> OUT["Delivery WH/OUT/00001<br/>waiting: 0 on hand"]
+  SO -. reordering rule RC-01-1KG .-> MO["Manufacturing order WH/MO/00001<br/>140 units"]
+  MO -. reordering rule GC-001 .-> PO["Purchase order P00001<br/>707 kg green Brazil"]
+  PO --> IN["Receipt WH/IN/00001<br/>lot GL-27-001-01"]
+  IN --> MO
+  MO --> RB["Roast batch RB/2026/0001<br/>168.27 kg in / 140 kg out<br/>yield 83.2% vs 84%"]
+  RB --> LOT["Finished lot RB-27-001"]
+  LOT --> OUT
+  OUT --> INV["Invoice INV/2026/00041<br/>6% VAT, Domestic"]
+  INV --> PEP["Peppol BIS Billing 3.0<br/>(demo mode = simulated)"]
+  INV --> PAY["Payment: paid"]

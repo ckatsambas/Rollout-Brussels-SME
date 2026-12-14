@@ -1,0 +1,44 @@
+2026-12-13 18:13:21,334 INFO    === Migration RUN (2026-12-13) ===
+2026-12-13 18:13:21,451 INFO    EXTRACT customers: 239 rows from customers_old.xlsx
+2026-12-13 18:13:21,457 INFO    EXTRACT suppliers: 12 rows from suppliers_old.xlsx
+2026-12-13 18:13:21,470 INFO    EXTRACT products: 106 rows from products_old.xlsx
+2026-12-13 18:13:21,481 INFO    EXTRACT inventory: 80 rows from inventory_2026.xlsx
+2026-12-13 18:13:21,492 INFO    EXTRACT open_invoices: 53 rows from open_invoices.xlsx
+2026-12-13 18:13:21,496 INFO    EXTRACT opening_balances: 13 rows from opening_balances.xlsx
+2026-12-13 18:13:21,498 WARNING REJECT customers_old.xlsx:20 [C0019] N° TVA='BE1126474863' -> vat_checksum (Check digits fail (mod 97): verify the number on the KBO/BCE public search)
+2026-12-13 18:13:21,498 INFO    FLAG customers_old.xlsx:23 [C0022] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,510 INFO    FLAG customers_old.xlsx:32 [C0031] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,510 WARNING REJECT customers_old.xlsx:53 [C0052] N° TVA='BE0895170049' -> vat_checksum (Check digits fail (mod 97): verify the number on the KBO/BCE public search)
+2026-12-13 18:13:21,512 INFO    FLAG customers_old.xlsx:119 [C0118] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,512 INFO    FLAG customers_old.xlsx:127 [C0126] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,513 WARNING REJECT customers_old.xlsx:128 [C0127] N° TVA='BE0879437342' -> vat_checksum (Check digits fail (mod 97): verify the number on the KBO/BCE public search)
+2026-12-13 18:13:21,514 INFO    FLAG customers_old.xlsx:224 [C0223] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,514 WARNING REJECT customers_old.xlsx:232 [C0231] Nom=None -> name_missing (Fill in the legal name)
+2026-12-13 18:13:21,514 INFO    FLAG customers_old.xlsx:239 [C0238] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,514 INFO    FLAG customers_old.xlsx:240 [C0239] N° TVA=None -> vat_missing (Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered)
+2026-12-13 18:13:21,515 INFO    MERGE customers_old.xlsx:234 [C0233] N° TVA='BE0289788290' -> duplicate_vat (Merged into C0026)
+2026-12-13 18:13:21,515 INFO    MERGE customers_old.xlsx:235 [C0234] N° TVA='BE0352264507' -> duplicate_vat (Merged into C0142)
+2026-12-13 18:13:21,515 INFO    MERGE customers_old.xlsx:236 [C0235] N° TVA='BE0460374569' -> duplicate_vat (Merged into C0208)
+2026-12-13 18:13:21,515 INFO    MERGE customers_old.xlsx:237 [C0236] N° TVA='BE1709907684' -> duplicate_vat (Merged into C0014)
+2026-12-13 18:13:21,515 INFO    MERGE customers_old.xlsx:238 [C0237] N° TVA='BE0231215732' -> duplicate_vat (Merged into C0084)
+2026-12-13 18:13:21,516 INFO    MERGE customers_old.xlsx:239 [C0238] Nom='Restaurant du Parc.' -> duplicate_fuzzy (Merged into C0210 (score 100); review before go-live)
+2026-12-13 18:13:21,516 INFO    MERGE customers_old.xlsx:240 [C0239] Nom='Brasserie Flagey.' -> duplicate_fuzzy (Merged into C0168 (score 100); review before go-live)
+2026-12-13 18:13:21,518 WARNING REJECT suppliers_old.xlsx:13 [S012] Devise='KSH?' -> currency_invalid (Use an ISO currency code (EUR, CHF, USD…))
+2026-12-13 18:13:21,518 INFO    MERGE suppliers_old.xlsx:12 [S011] N° TVA='BE1673548225' -> duplicate_vat (Merged into S001)
+2026-12-13 18:13:21,519 INFO    CLEAN products: decimal style per column {'Prix vente': 'us', 'Prix achat': 'eu'}
+2026-12-13 18:13:21,519 WARNING REJECT products_old.xlsx:46 [RC-09-1KG] TVA='19%' -> tax_rate_not_be (19% is not a Belgian VAT rate (0, 6, 12, 21))
+2026-12-13 18:13:21,519 WARNING REJECT products_old.xlsx:66 [RC-14-1KG] TVA='7%' -> tax_rate_not_be (7% is not a Belgian VAT rate (0, 6, 12, 21))
+2026-12-13 18:13:21,520 WARNING REJECT products_old.xlsx:73 [CAP-01-50] Prix vente='1,234' -> amount_ambiguous ('1,234' could mean 1.234 or 1234: confirm with the client)
+2026-12-13 18:13:21,520 WARNING REJECT products_old.xlsx:100 [] Réf=None -> ref_missing (Give 'Tamper 58 mm' a reference before import)
+2026-12-13 18:13:21,520 WARNING REJECT products_old.xlsx:101 [ACC-006] Unité='palette?' -> uom_unknown (Map 'palette?' to kg, g, Unité, Boîte or Sac 60 kg)
+2026-12-13 18:13:21,520 WARNING REJECT products_old.xlsx:106 [RC-12-1KG] Réf='RC-12-1KG' -> ref_duplicate (Ref already used by 'Rwanda Lumineux 1 kg grains': rename or delete one)
+2026-12-13 18:13:21,520 WARNING REJECT inventory_2026.xlsx:20 [GC-009/] Lot=None -> lot_missing (Lot-tracked product: record the lot printed on the bag)
+2026-12-13 18:13:21,520 WARNING REJECT inventory_2026.xlsx:41 [RC-09-1KG/RB-26-833] Réf='RC-09-1KG' -> product_rejected (Fix the product master first)
+2026-12-13 18:13:21,521 WARNING REJECT inventory_2026.xlsx:46 [RC-11-1KM/RB-26-556] Quantité=-12.0 -> stock_negative (Recount: opening stock cannot be negative)
+2026-12-13 18:13:21,521 WARNING REJECT inventory_2026.xlsx:58 [CAP-01-50/] Réf='CAP-01-50' -> product_rejected (Fix the product master first)
+2026-12-13 18:13:21,521 WARNING REJECT inventory_2026.xlsx:81 [GC-999/GL-26-999-01] Réf='GC-999' -> product_unknown (Create the product or correct the reference)
+2026-12-13 18:13:21,524 WARNING REJECT open_invoices.xlsx:52 [F2026-1199] Code tiers='C9999' -> partner_missing (No such customer/supplier in the legacy master: correct the code)
+2026-12-13 18:13:21,524 WARNING REJECT open_invoices.xlsx:53 [F2026-1200] Taux TVA='9%' -> tax_rate_not_be (9% is not a Belgian VAT rate (0, 6, 12, 21))
+2026-12-13 18:13:21,524 WARNING REJECT open_invoices.xlsx:54 [F2026-1201] TTC=455.2 -> total_mismatch (HT 420.00 + TVA 25.20 = 445.20, not 455.20)
+2026-12-13 18:13:21,939 INFO    IMPORT into http://localhost:8069 db=golive (Odoo 19.0)
+2026-12-13 18:13:49,726 INFO    DONE: {"res.partner": {"created": 0, "updated": 238, "unchanged": 0}, "product.template": {"created": 0, "updated": 100, "unchanged": 0}, "stock.lot": {"created": 0, "updated": 0, "unchanged": 52}, "stock.quant": {"created": 0, "updated": 0, "unchanged": 75}, "account.move": {"created": 0, "updated": 0, "unchanged": 51}}

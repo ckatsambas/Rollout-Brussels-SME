@@ -1,0 +1,9 @@
+flowchart LR
+  A[Commande client<br/>e-mail / téléphone] --> B[Excel : prix + stock]
+  B --> C{Stock ?}
+  C -- non --> D[Appel au fournisseur<br/>dans l'urgence]
+  C -- oui --> E[Torréfaction<br/>poids non noté]
+  D --> E --> F[Livraison<br/>sans lot]
+  F --> G[Facture Word/PDF<br/>par e-mail]
+  G --> H[Saisie manuelle<br/>dans la compta]
+  H --> I[Relevé bancaire<br/>pointé à la main]

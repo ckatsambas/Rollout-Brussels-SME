@@ -1,0 +1,16 @@
+﻿entity,file,row,key,field,value,rule,severity,suggested_fix
+customers,customers_old.xlsx,23,C0022,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,32,C0031,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,119,C0118,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,127,C0126,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,224,C0223,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,239,C0238,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,240,C0239,N° TVA,,vat_missing,flag,Imported without VAT: no Peppol until fixed. Confirm VAT or that it is not VAT-registered
+customers,customers_old.xlsx,234,C0233,N° TVA,BE0289788290,duplicate_vat,merge,Merged into C0026
+customers,customers_old.xlsx,235,C0234,N° TVA,BE0352264507,duplicate_vat,merge,Merged into C0142
+customers,customers_old.xlsx,236,C0235,N° TVA,BE0460374569,duplicate_vat,merge,Merged into C0208
+customers,customers_old.xlsx,237,C0236,N° TVA,BE1709907684,duplicate_vat,merge,Merged into C0014
+customers,customers_old.xlsx,238,C0237,N° TVA,BE0231215732,duplicate_vat,merge,Merged into C0084
+customers,customers_old.xlsx,239,C0238,Nom,Restaurant du Parc.,duplicate_fuzzy,merge,Merged into C0210 (score 100); review before go-live
+customers,customers_old.xlsx,240,C0239,Nom,Brasserie Flagey.,duplicate_fuzzy,merge,Merged into C0168 (score 100); review before go-live
+suppliers,suppliers_old.xlsx,12,S011,N° TVA,BE1673548225,duplicate_vat,merge,Merged into S001
